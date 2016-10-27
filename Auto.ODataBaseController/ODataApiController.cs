@@ -1,5 +1,4 @@
 ﻿using AutoClutch.Core.Interfaces;
-using AutoClutch.Log.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity.Infrastructure;
@@ -17,18 +16,9 @@ namespace AutoClutch.Controller
     {
         private IService<TEntity> _service;
 
-        private ILogService<TEntity> _logService;
-
         public ODataApiController(IService<TEntity> service)
         {
             _service = service;
-        }
-
-        public ODataApiController(IService<TEntity> service, ILogService<TEntity> logService = null)
-        {
-            _service = service;
-
-            _logService = logService;
         }
 
         [HttpGet]
@@ -63,7 +53,7 @@ namespace AutoClutch.Controller
                 return BadRequest(ModelState);
             }
 
-            var result = await _service.AddAsync(entity, User.Identity.Name.Split("\\".ToCharArray()).FirstOrDefault());
+            var result = await _service.AddAsync(entity, User.Identity.Name?.Split("\\".ToCharArray()).FirstOrDefault());
 
             return Created(result);
         }
@@ -87,7 +77,7 @@ namespace AutoClutch.Controller
 
             try
             {
-                await _service.UpdateAsync(entityFromDatabase, User.Identity.Name.Split("\\".ToCharArray()).FirstOrDefault());
+                await _service.UpdateAsync(entityFromDatabase, User.Identity.Name?.Split("\\".ToCharArray()).FirstOrDefault());
             }
             catch (DbUpdateConcurrencyException)
             {
@@ -119,7 +109,7 @@ namespace AutoClutch.Controller
 
             try
             {
-                await _service.UpdateAsync(update, User.Identity.Name.Split("\\".ToCharArray()).FirstOrDefault());
+                await _service.UpdateAsync(update, User.Identity.Name?.Split("\\".ToCharArray()).FirstOrDefault());
             }
             catch (DbUpdateConcurrencyException)
             {
@@ -151,7 +141,7 @@ namespace AutoClutch.Controller
                 return NotFound();
             }
 
-            await _service.DeleteAsync(key, User.Identity.Name.Split("\\".ToCharArray()).FirstOrDefault());
+            await _service.DeleteAsync(key, User.Identity.Name?.Split("\\".ToCharArray()).FirstOrDefault());
 
             return StatusCode(HttpStatusCode.NoContent);
         }
