@@ -50,19 +50,23 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Interfaces\IService.cs" />
-    <Compile Include="Models\userActionLog.cs" />
-    <Compile Include="Objects\EventType.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Interfaces\ISoftDeletable.cs" />
     <Compile Include="Services\Service.cs" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Auto.Core\Auto.Core.csproj">
+      <Project>{51FF91E5-B50A-4CE7-BF28-9DA29D8745AF}</Project>
+      <Name>Auto.Core</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Auto.Repo\Auto.Repo.csproj">
       <Project>{dbf36a7c-7697-41a0-86c6-80a0623026ae}</Project>
       <Name>Auto.Repo</Name>
     </ProjectReference>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Models\" />
+  </ItemGroup>
   <ItemGroup>
     <None Include="Documentation\AutoClutch Templates Guide.docx" />
     <None Include="packages.config">
