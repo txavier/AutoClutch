@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>AutoClutch.AutoService.Core</PackageId>
+    <Description>Provider-neutral asynchronous services built on AutoClutch repository contracts.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Auto.Repo.Core/Auto.Repo.Core.csproj" />
+  </ItemGroup>
+</Project>

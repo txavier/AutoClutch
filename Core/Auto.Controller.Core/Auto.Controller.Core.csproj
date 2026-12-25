@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>AutoClutch.AutoController.Core</PackageId>
+    <Description>ASP.NET Core controller helpers for provider-neutral entity lookup.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../Auto.Core.Core/Auto.Core.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>AutoClutch.ODataApiController.Core</PackageId>
+    <Description>Provider-neutral read-only OData controllers for ASP.NET Core.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.AspNetCore.OData" Version="9.7.1" />
+    <ProjectReference Include="../Auto.Core.Core/Auto.Core.Core.csproj" />
+  </ItemGroup>
+</Project>

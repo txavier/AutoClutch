@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>AutoClutch.AutoCore.Core</PackageId>
+    <Description>Shared entity lookup contracts for modern AutoClutch packages.</Description>
+  </PropertyGroup>
+</Project>

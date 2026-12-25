@@ -15,6 +15,11 @@ add on top of it over time other libraries that would give me
 the functionality I need (i.e. Auditing, Item Tracking, etc.,). I 
 believed a simple core was the right place to start.
 
+## Modern .NET
+
+The [.Core package family](Core/README.md) targets modern .NET and is separate
+from the existing .NET Framework packages below.
+
 ## Nuget Package
 AutoService includes both the generic repository and a generic service for you to inherit your services from if you wish. https://www.nuget.org/packages/AutoClutch.AutoService/
 	

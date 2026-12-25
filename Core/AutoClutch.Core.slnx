@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="Auto.Core.Core/Auto.Core.Core.csproj" />
+  <Project Path="Auto.Repo.Core/Auto.Repo.Core.csproj" />
+  <Project Path="Auto.Service.Core/Auto.Service.Core.csproj" />
+  <Project Path="Auto.Log.Core/Auto.Log.Core.csproj" />
+  <Project Path="Auto.Controller.Core/Auto.Controller.Core.csproj" />
+  <Project Path="Auto.ODataApiController.Core/Auto.ODataApiController.Core.csproj" />
+  <Project Path="Tests/AutoClutch.Core.Tests.csproj" />
+</Solution>
