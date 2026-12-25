@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>AutoClutch.AutoRepo.Core.PostgreSql</PackageId>
+    <Description>Npgsql provider configuration for the AutoClutch Entity Framework Core repository.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Auto.Repo.Core.EntityFrameworkCore/Auto.Repo.Core.EntityFrameworkCore.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+  </ItemGroup>
+</Project>

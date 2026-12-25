@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>AutoClutch.AutoRepo.Core.MongoDB</PackageId>
+    <Description>MongoDB EF Core provider configuration for the asynchronous AutoClutch repository.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Auto.Repo.Core.EntityFrameworkCore/Auto.Repo.Core.EntityFrameworkCore.csproj" />
+    <PackageReference Include="MongoDB.EntityFrameworkCore" Version="10.1.0" />
+  </ItemGroup>
+</Project>

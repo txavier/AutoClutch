@@ -11,9 +11,21 @@ Open `AutoClutch.Core.slnx` in this directory. These .NET 10 projects are separa
 | `AutoClutch.AutoController.Core` | ASP.NET Core lookup helper; consumers define routes and authorization |
 | `AutoClutch.ODataApiController.Core` | Read-only ASP.NET Core OData endpoints for keyed lookup and optional collection queries |
 
-Install the packages your application needs. Implement `IRepository<TEntity, TKey>` for the chosen data store and supply it to `RepositoryService<TEntity, TKey>`. Use a key type that can carry all parts of a database key, including a partition key when required. The common contract does not require an ORM, `IQueryable`, or a transaction API.
+Install the packages your application needs. Supply an `IRepository<TEntity, TKey>` adapter to `RepositoryService<TEntity, TKey>`. The common contract does not require an ORM, `IQueryable`, or a transaction API. These packages are not drop-in replacements for the .NET Framework packages; EF6 tracking, OData writes, and persisted audit history have not been ported.
 
-There are no production database adapters in this preview. These packages are not drop-in replacements for the .NET Framework packages; EF6 tracking, OData writes, and persisted audit history have not been ported.
+## Database providers
+
+| Package ID | Setup |
+|---|---|
+| `AutoClutch.AutoRepo.Core.EntityFrameworkCore` | Construct `EfCoreRepository<TEntity, TKey>` with a scoped EF Core `DbContext`. For composite keys, provide a delegate that returns key values in the model's `HasKey` order. |
+| `AutoClutch.AutoRepo.Core.PostgreSql` | Configure the EF Core context with `UseAutoClutchPostgreSql(connectionString)` and use `EfCoreRepository<TEntity, TKey>`. This package includes the Npgsql EF Core provider. |
+| `AutoClutch.AutoRepo.Core.MongoDB` | Configure the EF Core context with `UseAutoClutchMongoDb(connectionString, databaseName)` and use `EfCoreRepository<TEntity, TKey>`. Map entities to collections using MongoDB's EF Core provider. |
+| `AutoClutch.AutoRepo.Core.CosmosDb` | Configure the EF Core context with `UseAutoClutchCosmosDb(connectionString, databaseName)` and use `EfCoreRepository<TEntity, TKey>`. Map the entity's ID and partition key with the Cosmos provider. For hierarchical partition keys, pass the ID and all partition components to the repository in EF primary-key order. |
+
+All adapters support async add, find, update, and delete through the EF Core repository. Update does not insert a missing row or document. The application owns credentials, database and container provisioning, and any required tenant scoping. The EF Core adapter saves immediately on the supplied context, including any other pending changes on that context. Updates copy writable mapped scalar properties, not keys or navigation graphs. Provider-specific functionality outside EF Core's support is not part of the shared repository contract.
+
+- MongoDB: the provider may start a transaction when a save affects multiple root documents; that requires a replica set or sharded deployment. The setup helper does not disable transactions.
+- Cosmos DB for NoSQL: configure the document ID and partition key in the EF model. If you supply a composite-key mapper to `EfCoreRepository`, use the model's primary-key order, not a presumed order.
 
 ## OData
 
@@ -28,7 +40,7 @@ dotnet test Core/AutoClutch.Core.slnx -c Release
 dotnet pack Core/AutoClutch.Core.slnx -c Release -o <package-directory>
 ```
 
-The xUnit suite includes service, controller, and logging unit tests and in-process HTTP tests for OData routing and query options. It needs no database. To test the packed binaries, create a temporary `NuGet.Config` with the package output directory and NuGet.org as sources, then run:
+The xUnit suite includes service, controller, and logging unit tests, in-process OData HTTP tests, and provider tests. EF Core CRUD runs against temporary SQLite files. PostgreSQL tests check Npgsql configuration and SQL translation; MongoDB and Cosmos DB tests exercise the real EF provider models and tracked-key lookups. No live PostgreSQL, MongoDB, or Cosmos DB server is required. To test the packed binaries, create a temporary `NuGet.Config` with the package output directory and NuGet.org as sources, then run:
 
 ```sh
 dotnet restore Core/Tests -p:UseLocalPackages=true --configfile <path-to-temporary-NuGet.Config>

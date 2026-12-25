@@ -1,6 +1,10 @@
 <Solution>
   <Project Path="Auto.Core.Core/Auto.Core.Core.csproj" />
   <Project Path="Auto.Repo.Core/Auto.Repo.Core.csproj" />
+  <Project Path="Auto.Repo.Core.EntityFrameworkCore/Auto.Repo.Core.EntityFrameworkCore.csproj" />
+  <Project Path="Auto.Repo.Core.PostgreSql/Auto.Repo.Core.PostgreSql.csproj" />
+  <Project Path="Auto.Repo.Core.MongoDB/Auto.Repo.Core.MongoDB.csproj" />
+  <Project Path="Auto.Repo.Core.CosmosDb/Auto.Repo.Core.CosmosDb.csproj" />
   <Project Path="Auto.Service.Core/Auto.Service.Core.csproj" />
   <Project Path="Auto.Log.Core/Auto.Log.Core.csproj" />
   <Project Path="Auto.Controller.Core/Auto.Controller.Core.csproj" />

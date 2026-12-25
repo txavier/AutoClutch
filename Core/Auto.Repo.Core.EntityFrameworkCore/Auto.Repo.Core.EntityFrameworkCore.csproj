@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>AutoClutch.AutoRepo.Core.EntityFrameworkCore</PackageId>
+    <Description>Asynchronous AutoClutch repository backed by Entity Framework Core.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Auto.Repo.Core/Auto.Repo.Core.csproj" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+  </ItemGroup>
+</Project>
