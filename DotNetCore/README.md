@@ -42,6 +42,10 @@ All adapters support async add, find, update, and delete through the EF Core rep
 
 Configure `AddOData` with an EDM entity set and map controllers. Name the concrete controller after the entity set (for example, `ProductsController` for `Products`) to use the OData routing conventions. Derive from `ODataApiController<TEntity, TKey>` for keyed reads with `$select`. For collection reads, derive from `ODataCollectionController<TEntity, TKey>` and supply `IODataQuerySource<TEntity>`; the repository interface itself does not require `IQueryable`. Enable the desired query options in the host. The collection controller allows `$select`, `$filter`, `$orderby`, `$skip`, and `$top`, with a page size and `$top` limit of 100. The host is responsible for authorization and must restrict repository lookups and query sources to data the caller may read.
 
+## CQRS with PostgreSQL
+
+[AutoClutch.CQRS](AutoClutch.CQRS/README.md) adds source-generated command/query dispatch, atomic SQL and Marten event writes, asynchronous JSON read projections, and authenticated SignalR save outcomes.
+
 ## Build and test
 
 From the repository root:

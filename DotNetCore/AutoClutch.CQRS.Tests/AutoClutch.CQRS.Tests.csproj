@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.12.1" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="10.0.16" />
+    <PackageReference Include="JasperFx.Events.SourceGenerator" Version="3.38.1" PrivateAssets="all" />
+    <PackageReference Include="Mediator.SourceGenerator" Version="3.0.2" PrivateAssets="all" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
+    <ProjectReference Include="../AutoClutch.CQRS/AutoClutch.CQRS.csproj" Condition="'$(UseLocalPackages)' != 'true'" />
+    <PackageReference Include="AutoClutch.CQRS" Version="$(Version)" Condition="'$(UseLocalPackages)' == 'true'" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

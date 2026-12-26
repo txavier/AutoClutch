@@ -9,5 +9,7 @@
   <Project Path="Auto.Log.Core/Auto.Log.Core.csproj" />
   <Project Path="Auto.Controller.Core/Auto.Controller.Core.csproj" />
   <Project Path="Auto.ODataApiController.Core/Auto.ODataApiController.Core.csproj" />
+  <Project Path="AutoClutch.CQRS/AutoClutch.CQRS.csproj" />
+  <Project Path="AutoClutch.CQRS.Tests/AutoClutch.CQRS.Tests.csproj" />
   <Project Path="Tests/AutoClutch.Core.Tests.csproj" />
 </Solution>
