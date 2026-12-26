@@ -22,10 +22,10 @@
     <ProjectReference Include="../Auto.Repo.Core.CosmosDb/Auto.Repo.Core.CosmosDb.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(UseLocalPackages)' == 'true'">
-    <PackageReference Include="AutoClutch.AutoController.Core" Version="$(Version)" />
-    <PackageReference Include="AutoClutch.AutoLog.Core" Version="$(Version)" />
-    <PackageReference Include="AutoClutch.AutoService.Core" Version="$(Version)" />
-    <PackageReference Include="AutoClutch.ODataApiController.Core" Version="$(Version)" />
+    <PackageReference Include="AutoClutch.AutoController" Version="[$(UnifiedPackageVersion)]" />
+    <PackageReference Include="AutoClutch.AutoLog" Version="[$(UnifiedPackageVersion)]" />
+    <PackageReference Include="AutoClutch.AutoService" Version="[$(UnifiedPackageVersion)]" />
+    <PackageReference Include="AutoClutch.ODataApiController" Version="[$(UnifiedPackageVersion)]" />
     <PackageReference Include="AutoClutch.AutoRepo.Core.EntityFrameworkCore" Version="$(Version)" />
     <PackageReference Include="AutoClutch.AutoRepo.Core.PostgreSql" Version="$(Version)" />
     <PackageReference Include="AutoClutch.AutoRepo.Core.MongoDB" Version="$(Version)" />

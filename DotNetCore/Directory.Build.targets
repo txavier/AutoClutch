@@ -1,0 +1,6 @@
+<Project>
+  <Target Name="RequireUnifiedPackageBuild" BeforeTargets="GenerateNuspec"
+          Condition="'$(RequiresLegacyPackageAssets)' == 'true' and '$(PackUnifiedStaging)' != 'true'">
+    <Error Text="Use python Packaging/pack.py to pack $(PackageId) with its .NET Framework assets." />
+  </Target>
+</Project>

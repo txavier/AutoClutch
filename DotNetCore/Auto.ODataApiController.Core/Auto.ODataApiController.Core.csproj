@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>AutoClutch.ODataApiController.Core</PackageId>
+    <PackageId>AutoClutch.ODataApiController</PackageId>
+    <PackageVersion>$(UnifiedPackageVersion)</PackageVersion>
+    <RequiresLegacyPackageAssets>true</RequiresLegacyPackageAssets>
     <Description>Provider-neutral read-only OData controllers for ASP.NET Core.</Description>
   </PropertyGroup>
   <ItemGroup>

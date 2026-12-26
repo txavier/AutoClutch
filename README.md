@@ -17,8 +17,10 @@ believed a simple core was the right place to start.
 
 ## Modern .NET
 
-The [.Core package family](DotNetCore/README.md) targets modern .NET and is separate
-from the existing .NET Framework packages below.
+The [unified AutoClutch packages](DotNetCore/README.md) use the existing NuGet IDs
+for both .NET Framework and .NET 10. NuGet selects the assemblies and dependencies
+for your project's target framework. Modern database providers and CQRS are
+available as separate packages.
 
 ## Nuget Package
 AutoService includes both the generic repository and a generic service for you to inherit your services from if you wish. https://www.nuget.org/packages/AutoClutch.AutoService/

@@ -4,6 +4,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Version>1.0.0-preview.1</Version>
+    <UnifiedPackageVersion>5.1.0-preview.1</UnifiedPackageVersion>
     <Authors>AutoClutch contributors</Authors>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/txavier/AutoClutch</PackageProjectUrl>

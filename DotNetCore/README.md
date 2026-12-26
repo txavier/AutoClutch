@@ -1,15 +1,17 @@
 # AutoClutch for modern .NET
 
-Open `AutoClutch.Core.slnx` in this directory. These .NET 10 projects are separate from the existing .NET Framework solution and its NuGet IDs. The initial package version is `1.0.0-preview.1`.
+Open `AutoClutch.Core.slnx` in this directory for the .NET 10 builds. The six unified packages use the long-standing AutoClutch IDs at `5.1.0-preview.1`. Each contains a .NET 10 assembly and a separate .NET Framework assembly, with dependencies grouped by target framework. The Framework assets and dependency ranges are carried forward from the published packages unchanged: `net452` for AutoController and `net45` for the other five. They are not rebuilt from the `net48` solution.
 
-| Package ID | Initial scope |
+| Package ID | .NET 10 scope |
 |---|---|
-| `AutoClutch.AutoCore.Core` | Shared entity lookup contract |
-| `AutoClutch.AutoRepo.Core` | Provider-neutral async repository contract |
-| `AutoClutch.AutoService.Core` | Service wrapper over the repository contract |
-| `AutoClutch.AutoLog.Core` | Structured audit events using `ILogger`; storage and retention are up to the configured provider |
-| `AutoClutch.AutoController.Core` | ASP.NET Core lookup helper; consumers define routes and authorization |
-| `AutoClutch.ODataApiController.Core` | Read-only ASP.NET Core OData endpoints for keyed lookup and optional collection queries |
+| `AutoClutch.AutoCore` | Shared entity lookup contract |
+| `AutoClutch.AutoRepo` | Provider-neutral async repository contract |
+| `AutoClutch.AutoService` | Service wrapper over the repository contract |
+| `AutoClutch.AutoLog` | Structured audit events using `ILogger`; storage and retention are up to the configured provider |
+| `AutoClutch.AutoController` | ASP.NET Core lookup helper; consumers define routes and authorization |
+| `AutoClutch.ODataApiController` | Read-only ASP.NET Core OData endpoints for keyed lookup and optional collection queries |
+
+If you used the separate local `.Core` packages, replace those six package references with the IDs above; modern namespaces and assembly names have not changed. Provider and CQRS IDs remain unchanged.
 
 Install the packages your application needs. Supply an `IRepository<TEntity, TKey>` adapter to `RepositoryService<TEntity, TKey>`. The common contract does not require an ORM, `IQueryable`, or a transaction API. These packages are not drop-in replacements for the .NET Framework packages; EF6 tracking, OData writes, and persisted audit history have not been ported.
 
@@ -52,12 +54,23 @@ From the repository root:
 
 ```sh
 dotnet test DotNetCore/AutoClutch.Core.slnx -c Release
-dotnet pack DotNetCore/AutoClutch.Core.slnx -c Release -o <package-directory>
+python -B Packaging/pack.py <package-directory>
 ```
 
-The xUnit suite includes service, controller, and logging unit tests, in-process OData HTTP tests, and provider tests. EF Core CRUD runs against temporary SQLite files. PostgreSQL tests check Npgsql configuration and SQL translation; MongoDB and Cosmos DB tests exercise the real EF provider models and tracked-key lookups. No live PostgreSQL, MongoDB, or Cosmos DB server is required. To test the packed binaries, create a temporary `NuGet.Config` with the package output directory and NuGet.org as sources, then run:
+Use an empty output directory. The pack command needs Python 3.9+, a .NET SDK that supports the solution, and access to nuget.org. It builds the .NET 10 assemblies, verifies the pinned published Framework archives, and packages both asset sets under the existing IDs. It does not publish anything.
+
+The xUnit suite includes service, controller, and logging unit tests, in-process OData HTTP tests, and provider tests. EF Core CRUD runs against temporary SQLite files. PostgreSQL tests check Npgsql configuration and SQL translation; MongoDB and Cosmos DB tests exercise the real EF provider models and tracked-key lookups. The CQRS integration test runs only when `AUTOCLUTCH_CQRS_TEST_POSTGRES` points to an isolated test database.
+
+To test the packed binaries, use a fresh NuGet package cache and a temporary `NuGet.Config` that maps `AutoClutch.*` to the local feed and other packages to nuget.org:
 
 ```sh
-dotnet restore DotNetCore/Tests -p:UseLocalPackages=true --configfile <path-to-temporary-NuGet.Config>
-dotnet test DotNetCore/Tests -c Release -p:UseLocalPackages=true --no-restore
+dotnet restore DotNetCore/AutoClutch.Core.slnx -p:UseLocalPackages=true --configfile <path-to-temporary-NuGet.Config>
+dotnet test DotNetCore/AutoClutch.Core.slnx -c Release -p:UseLocalPackages=true --no-restore
+```
+
+On Windows, also run the Framework package-only smoke test. Repeat these commands with `net452` to include `AutoClutch.AutoController`:
+
+```sh
+dotnet restore Packaging/FrameworkSmokeTest -p:TargetFramework=net45 --configfile <path-to-temporary-NuGet.Config>
+dotnet run --project Packaging/FrameworkSmokeTest -c Release -p:TargetFramework=net45 --no-restore
 ```

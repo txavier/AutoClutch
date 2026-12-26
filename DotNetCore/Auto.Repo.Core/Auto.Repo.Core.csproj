@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>AutoClutch.AutoRepo.Core</PackageId>
+    <PackageId>AutoClutch.AutoRepo</PackageId>
+    <PackageVersion>$(UnifiedPackageVersion)</PackageVersion>
+    <RequiresLegacyPackageAssets>true</RequiresLegacyPackageAssets>
     <Description>Provider-neutral asynchronous repository contracts.</Description>
   </PropertyGroup>
   <ItemGroup>

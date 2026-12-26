@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>AutoClutch.AutoController.Core</PackageId>
+    <PackageId>AutoClutch.AutoController</PackageId>
+    <PackageVersion>$(UnifiedPackageVersion)</PackageVersion>
+    <RequiresLegacyPackageAssets>true</RequiresLegacyPackageAssets>
     <Description>ASP.NET Core controller helpers for provider-neutral entity lookup.</Description>
   </PropertyGroup>
   <ItemGroup>

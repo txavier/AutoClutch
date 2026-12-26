@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../DotNetCore/Directory.Build.props" />
+  <PropertyGroup>
+    <TargetFramework>net452</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="AutoClutch.AutoCore" Version="[$(UnifiedPackageVersion)]" />
+    <PackageReference Include="AutoClutch.AutoRepo" Version="[$(UnifiedPackageVersion)]" />
+    <PackageReference Include="AutoClutch.AutoService" Version="[$(UnifiedPackageVersion)]" />
+    <PackageReference Include="AutoClutch.AutoLog" Version="[$(UnifiedPackageVersion)]" />
+    <PackageReference Include="AutoClutch.AutoController" Version="[$(UnifiedPackageVersion)]"
+                      Condition="'$(TargetFramework)' != 'net45'" />
+    <PackageReference Include="AutoClutch.ODataApiController" Version="[$(UnifiedPackageVersion)]" />
+  </ItemGroup>
+</Project>

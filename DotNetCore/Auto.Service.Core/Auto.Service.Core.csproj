@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>AutoClutch.AutoService.Core</PackageId>
+    <PackageId>AutoClutch.AutoService</PackageId>
+    <PackageVersion>$(UnifiedPackageVersion)</PackageVersion>
+    <RequiresLegacyPackageAssets>true</RequiresLegacyPackageAssets>
     <Description>Provider-neutral asynchronous services built on AutoClutch repository contracts.</Description>
   </PropertyGroup>
   <ItemGroup>

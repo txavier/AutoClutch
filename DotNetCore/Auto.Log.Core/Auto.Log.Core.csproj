@@ -1,6 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>AutoClutch.AutoLog.Core</PackageId>
+    <PackageId>AutoClutch.AutoLog</PackageId>
+    <PackageVersion>$(UnifiedPackageVersion)</PackageVersion>
+    <RequiresLegacyPackageAssets>true</RequiresLegacyPackageAssets>
     <Description>Structured audit events for Microsoft.Extensions.Logging.</Description>
   </PropertyGroup>
   <ItemGroup>
