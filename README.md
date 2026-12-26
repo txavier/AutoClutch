@@ -17,7 +17,7 @@ believed a simple core was the right place to start.
 
 ## Modern .NET
 
-The [.Core package family](Core/README.md) targets modern .NET and is separate
+The [.Core package family](DotNetCore/README.md) targets modern .NET and is separate
 from the existing .NET Framework packages below.
 
 ## Nuget Package

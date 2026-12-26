@@ -47,13 +47,13 @@ Configure `AddOData` with an EDM entity set and map controllers. Name the concre
 From the repository root:
 
 ```sh
-dotnet test Core/AutoClutch.Core.slnx -c Release
-dotnet pack Core/AutoClutch.Core.slnx -c Release -o <package-directory>
+dotnet test DotNetCore/AutoClutch.Core.slnx -c Release
+dotnet pack DotNetCore/AutoClutch.Core.slnx -c Release -o <package-directory>
 ```
 
 The xUnit suite includes service, controller, and logging unit tests, in-process OData HTTP tests, and provider tests. EF Core CRUD runs against temporary SQLite files. PostgreSQL tests check Npgsql configuration and SQL translation; MongoDB and Cosmos DB tests exercise the real EF provider models and tracked-key lookups. No live PostgreSQL, MongoDB, or Cosmos DB server is required. To test the packed binaries, create a temporary `NuGet.Config` with the package output directory and NuGet.org as sources, then run:
 
 ```sh
-dotnet restore Core/Tests -p:UseLocalPackages=true --configfile <path-to-temporary-NuGet.Config>
-dotnet test Core/Tests -c Release -p:UseLocalPackages=true --no-restore
+dotnet restore DotNetCore/Tests -p:UseLocalPackages=true --configfile <path-to-temporary-NuGet.Config>
+dotnet test DotNetCore/Tests -c Release -p:UseLocalPackages=true --no-restore
 ```
