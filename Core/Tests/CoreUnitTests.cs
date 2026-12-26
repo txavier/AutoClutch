@@ -25,6 +25,61 @@ public class RepositoryServiceTests
     }
 
     [Fact]
+    public async Task BasicRepositoryDoesNotSilentlyInsertWhenGeneratedKeysAreUnsupported()
+    {
+        var service = new RepositoryService<Item, int>(_repository);
+        var crud = Assert.IsAssignableFrom<IEntityReader<Item, int>>(service);
+
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await crud.AddWithKeyAsync(Initial));
+        Assert.Null(await _repository.FindAsync(Initial.Id));
+    }
+
+    [Fact]
+    public async Task BasicRepositoryDoesNotSilentlyDeleteWhenAuditDataCannotBeRecorded()
+    {
+        IRepository<Item, int> repository = _repository;
+        await repository.AddAsync(Initial);
+
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await repository.DeleteWithAuditAsync(Initial.Id, "audit-data"));
+        Assert.Equal(Initial, await repository.FindAsync(Initial.Id));
+        Assert.True(await repository.DeleteWithAuditAsync(Initial.Id));
+    }
+
+    [Fact]
+    public async Task BasicRepositoryDoesNotFallBackToAnUnscopedQuery()
+    {
+        IRepository<Item, int> repository = _repository;
+        await repository.AddAsync(Initial);
+
+        Assert.Throws<NotSupportedException>(() => repository.Query(2));
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await repository.FindInParentAsync(2, Initial.Id));
+    }
+
+    [Fact]
+    public async Task BasicRepositoryRejectsUnsupportedOperationsWithoutDoingPartialWork()
+    {
+        IRepository<Item, int> repository = _repository;
+        await repository.AddAsync(Initial);
+        var updated = Initial with { Name = "updated" };
+        var other = Initial with { Id = 2 };
+        var callbackRan = false;
+
+        Assert.Throws<NotSupportedException>(() => repository.Query());
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await repository.ListAsync());
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await repository.ListAsync(2));
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await repository.AddRangeAsync([other]));
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await repository.UpdateWithCountAsync(Initial.Id, updated));
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await repository.ExecuteInTransactionAsync(_ =>
+        {
+            callbackRan = true;
+            return Task.FromResult(0);
+        }));
+        Assert.False(callbackRan);
+        Assert.Null(await repository.FindAsync(other.Id));
+        Assert.Equal(Initial, await repository.FindAsync(Initial.Id));
+    }
+
+    [Fact]
     public async Task FindReturnsStoredEntityAndForwardsCancellation()
     {
         await _repository.AddAsync(Initial);
@@ -103,6 +158,32 @@ public class RepositoryControllerTests
         var result = await controller.LookupAsync(1);
 
         Assert.IsType<NotFoundResult>(result.Result);
+    }
+
+    [Fact]
+    public async Task LookupOnlyReaderRejectsWritesAndDoesNotBroadenScopedReads()
+    {
+        var entity = new Item(1, "read-only");
+        IEntityReader<Item, int> reader = new LookupOnlyReader(entity);
+
+        Assert.Same(entity, await reader.Get(1));
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await reader.AddAsync(entity));
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await reader.AddWithKeyAsync(entity));
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await reader.UpdateAsync(1, entity));
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await reader.UpdateWithCountAsync(1, entity));
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await reader.DeleteAsync(1));
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await reader.Get(2, 1));
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await reader.List());
+        await Assert.ThrowsAsync<NotSupportedException>(async () => await reader.List(2));
+        Assert.Throws<NotSupportedException>(() => reader.GetQueryable());
+        Assert.Throws<NotSupportedException>(() => reader.GetQueryable(2));
+        Assert.Same(entity, await reader.FindAsync(1));
+    }
+
+    private sealed class LookupOnlyReader(Item entity) : IEntityReader<Item, int>
+    {
+        public Task<Item?> FindAsync(int key, CancellationToken cancellationToken = default) =>
+            Task.FromResult(key == entity.Id ? entity : null);
     }
 
     private sealed class ItemsController(IEntityReader<Item, int> reader) : RepositoryController<Item, int>(reader)
