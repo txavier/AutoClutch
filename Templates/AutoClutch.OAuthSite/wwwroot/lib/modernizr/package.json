@@ -9,7 +9,7 @@
     "doctrine": "1.1.0",
     "file": "0.2.2",
     "find-parent-dir": "0.3.0",
-    "lodash": "4.17.23",
+    "lodash": "4.18.1",
     "marked": "4.0.10",
     "mkdirp": "0.5.1",
     "requirejs": "2.3.7",
