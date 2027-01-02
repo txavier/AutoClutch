@@ -11,8 +11,8 @@
     <PackageReference Include="Mediator.SourceGenerator" Version="3.0.2" PrivateAssets="all" />
     <PackageReference Include="xunit" Version="2.9.3" />
     <PackageReference Include="xunit.runner.visualstudio" Version="3.1.5" PrivateAssets="all" />
-    <ProjectReference Include="../AutoClutch.CQRS/AutoClutch.CQRS.csproj" Condition="'$(UseLocalPackages)' != 'true'" />
-    <PackageReference Include="AutoClutch.CQRS" Version="$(Version)" Condition="'$(UseLocalPackages)' == 'true'" />
+    <ProjectReference Include="../../Auto.CQRS/Auto.CQRS.csproj" Condition="'$(UseLocalPackages)' != 'true'" />
+    <PackageReference Include="AutoClutch.AutoCQRS" Version="$(Version)" Condition="'$(UseLocalPackages)' == 'true'" />
     <Using Include="Xunit" />
   </ItemGroup>
 </Project>

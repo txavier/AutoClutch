@@ -4,7 +4,7 @@ AutoClutch.CQRS connects ASP.NET Core commands to a PostgreSQL write model and M
 
 ## Host setup
 
-Install `AutoClutch.CQRS` and reference `Mediator.SourceGenerator` 3.0.2 (with `PrivateAssets="all"`) in the ASP.NET Core host. Put `Mediator.Abstractions` in any project that declares commands, queries, or handlers. For Marten convention-based projections, reference `JasperFx.Events.SourceGenerator` 3.38.1 in the project that declares the projections and make each projection class `partial`.
+Install `AutoClutch.AutoCQRS` and reference `Mediator.SourceGenerator` 3.0.2 (with `PrivateAssets="all"`) in the ASP.NET Core host. Put `Mediator.Abstractions` in any project that declares commands, queries, or handlers. For Marten convention-based projections, reference `JasperFx.Events.SourceGenerator` 3.38.1 in the project that declares the projections and make each projection class `partial`.
 
 ```csharp
 using AutoClutch.CQRS.Controllers;
@@ -34,7 +34,7 @@ See the [CQRS architecture diagram](docs/architecture.md) for the write, project
 2. The handler calls `PostgresSaveWriter.SaveAsync(operationId, streamId, write, cancellationToken)`. The callback belongs in the application's infrastructure layer: use parameterized SQL on the supplied transaction and return the domain event describing the change. If you use an ORM, it must enlist in that same transaction and use the same connection. Do not open another connection, commit/dispose the supplied transaction, or perform nontransactional side effects in the callback. The writer appends the domain event and save marker to the GUID stream and commits them with the relational write.
 3. Register an async Marten projection for the domain event. Query handlers read the projected documents (e.g. `IQuerySession.LoadAsync<TDisplayView>`); controllers route `IQuery<T>` via `DispatchAsync`. The host must scope queries to documents the authenticated user may read. The base controller requires authentication but does not enforce per-resource authorization.
 
-See `../AutoClutch.CQRS.Tests/Integration/CqrsFlowTests.cs` for a working controller, generated command/query handlers, SQL write, JSON projection, and SignalR client.
+See `../Tests/Auto.CQRS.Tests/Integration/CqrsFlowTests.cs` for a working controller, generated command/query handlers, SQL write, JSON projection, and SignalR client.
 
 ## UI notifications and logging
 

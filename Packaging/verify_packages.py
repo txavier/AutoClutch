@@ -19,7 +19,10 @@ MODERN_ONLY = {
     "AutoClutch.AutoRepo.Core.PostgreSql",
     "AutoClutch.AutoRepo.Core.MongoDB",
     "AutoClutch.AutoRepo.Core.CosmosDb",
-    "AutoClutch.CQRS",
+    "AutoClutch.AutoRepo.Core.OData",
+    "AutoClutch.AutoCQRS",
+    "AutoClutch.AutoRule",
+    "AutoClutch.AutoError",
 }
 
 

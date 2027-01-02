@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>AutoClutch.AutoRepo.Core.OData</PackageId>
+    <Description>OData v4 client repository: LINQ queries and CRUD against remote OData endpoints through the AutoClutch repository contract.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="$(MSBuildProjectDirectory)/../README.md" />
+    <None Update="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Auto.Repo.Core/Auto.Repo.Core.csproj" />
+    <ProjectReference Include="../Auto.Error/Auto.Error.csproj" />
+    <InternalsVisibleTo Include="AutoClutch.Core.Tests" />
+    <Using Include="AutoClutch.AutoError" />
+  </ItemGroup>
+</Project>

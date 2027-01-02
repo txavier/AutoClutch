@@ -21,6 +21,7 @@ Install the packages your application needs. Supply an `IRepository<TEntity, TKe
 |---|---|
 | `AutoClutch.AutoRepo.Core.EntityFrameworkCore` | Construct `EfCoreRepository<TEntity, TKey>` with a scoped EF Core `DbContext`. For composite keys, provide a delegate that returns key values in the model's `HasKey` order. |
 | `AutoClutch.AutoRepo.Core.PostgreSql` | Configure the EF Core context with `UseAutoClutchPostgreSql(connectionString)` and use `EfCoreRepository<TEntity, TKey>`. This package includes the Npgsql EF Core provider. |
+| `AutoClutch.AutoRepo.Core.OData` | OData v4 client repository: construct `ODataRepository<TEntity, TKey>` with the service root, entity set name, and a configured `HttpClient`. `Query()` translates LINQ to OData query options; CRUD calls the remote endpoint. See [its README](Auto.Repo.Core.OData/README.md). |
 | `AutoClutch.AutoRepo.Core.MongoDB` | Configure the EF Core context with `UseAutoClutchMongoDb(connectionString, databaseName)` and use `EfCoreRepository<TEntity, TKey>`. Map entities to collections using MongoDB's EF Core provider. |
 | `AutoClutch.AutoRepo.Core.CosmosDb` | Configure the EF Core context with `UseAutoClutchCosmosDb(connectionString, databaseName)` and use `EfCoreRepository<TEntity, TKey>`. Map the entity's ID and partition key with the Cosmos provider. For hierarchical partition keys, pass the ID and all partition components to the repository in EF primary-key order. |
 
@@ -42,11 +43,33 @@ All adapters support async add, find, update, and delete through the EF Core rep
 
 ## OData
 
-Configure `AddOData` with an EDM entity set and map controllers. Name the concrete controller after the entity set (for example, `ProductsController` for `Products`) to use the OData routing conventions. Derive from `ODataApiController<TEntity, TKey>` for keyed reads with `$select`. For collection reads, derive from `ODataCollectionController<TEntity, TKey>` and supply `IODataQuerySource<TEntity>`; the repository interface itself does not require `IQueryable`. Enable the desired query options in the host. The collection controller allows `$select`, `$filter`, `$orderby`, `$skip`, and `$top`, with a page size and `$top` limit of 100. The host is responsible for authorization and must restrict repository lookups and query sources to data the caller may read.
+Configure `AddOData` with an EDM entity set and map controllers. Name the concrete controller after the entity set (for example `ProductsController` for `Products`) to use the OData routing conventions.
+- `ODataApiController<TEntity, TKey>`: keyed reads with `$select`.
+- `ODataCollectionController<TEntity, TKey>`: collection reads with `$select`, `$filter`, `$orderby`, `$skip`, and `$top` (page size and `$top` limit 100), over an `IODataQuerySource<TEntity>`.
+- `ODataWriteController<TEntity, TKey>`: adds `POST`, `PUT` (replace), `PATCH` (OData `Delta<TEntity>`), and `DELETE` over an `IEntityReader<TEntity, TKey>`. `ODataCrudController<TEntity, TKey>` combines these writes with the collection query (also allowing `$count`).
+
+Writes use the repository contract directly: a reader that supports only lookups leaves the write defaults at `NotSupportedException`, which the controller answers as 405; other failures are recorded on an `IErrorService` (inject one; the controller exposes `ErrorService`) and returned as OData errors without leaking provider exception text. Hosts keep authorization, DTO mapping, and auditing; override `PrepareForCreate`/`PrepareForUpdate` to stamp entities. The .NET Framework controller's soft-delete parameter is not carried because the modern repository contract has no soft-delete operation. The repository interface itself does not require `IQueryable`; the collection controller's source does. The host is responsible for authorization and must restrict repository lookups and query sources to data the caller may read.
+
+To consume remote OData v4 endpoints from a modern app, use the OData client repository in `AutoClutch.AutoRepo.Core.OData` ([README](Auto.Repo.Core.OData/README.md)).
+
+## Error collection
+
+[AutoClutch.AutoError](Auto.Error/README.md) provides `IErrorService` and `ErrorService`
+for recording errors in a list instead of throwing, modelled on Fingerprint's error service.
+[AutoClutch.AutoRule](Auto.Rule/README.md) references it and reports rule-engine errors
+through it.
+
+## Rule engine
+
+[AutoClutch.AutoRule](Auto.Rule/README.md) provides named rule contracts (`IRule` with
+`IsApplies`/`RunRule`), composable engines for SQL-translatable query predicates, validation
+messages, calculation modifiers, and first-match strategies, plus the predicate composition helper
+that keeps combined expressions translatable. Configuration and evaluation errors are reported
+through `IErrorService` (modelled on Fingerprint's error service) instead of exceptions.
 
 ## CQRS with PostgreSQL
 
-[AutoClutch.CQRS](AutoClutch.CQRS/README.md) adds source-generated command/query dispatch, atomic SQL and Marten event writes, asynchronous JSON read projections, and authenticated SignalR save outcomes.
+[AutoClutch.AutoCQRS](Auto.CQRS/README.md) adds source-generated command/query dispatch, atomic SQL and Marten event writes, asynchronous JSON read projections, and authenticated SignalR save outcomes.
 
 ## Build and test
 
@@ -59,7 +82,7 @@ python -B Packaging/pack.py <package-directory>
 
 Use an empty output directory. The pack command needs Python 3.9+, a .NET SDK that supports the solution, and access to nuget.org. It builds the .NET 10 assemblies, verifies the pinned published Framework archives, and packages both asset sets under the existing IDs. It does not publish anything.
 
-The xUnit suite includes service, controller, and logging unit tests, in-process OData HTTP tests, and provider tests. EF Core CRUD runs against temporary SQLite files. PostgreSQL tests check Npgsql configuration and SQL translation; MongoDB and Cosmos DB tests exercise the real EF provider models and tracked-key lookups. The CQRS integration test runs only when `AUTOCLUTCH_CQRS_TEST_POSTGRES` points to an isolated test database.
+The xUnit suite includes service, controller, and logging unit tests, in-process OData HTTP tests (reads, writes, and the OData client repository against an in-process OData endpoint), and provider tests. EF Core CRUD runs against temporary SQLite files. PostgreSQL tests check Npgsql configuration and SQL translation; MongoDB and Cosmos DB tests exercise the real EF provider models and tracked-key lookups. The CQRS integration test runs only when `AUTOCLUTCH_CQRS_TEST_POSTGRES` points to an isolated test database.
 
 To test the packed binaries, use a fresh NuGet package cache and a temporary `NuGet.Config` that maps `AutoClutch.*` to the local feed and other packages to nuget.org:
 

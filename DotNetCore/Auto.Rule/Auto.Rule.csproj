@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <PackageId>AutoClutch.AutoRule</PackageId>
+    <Description>Rule contracts and composable rule engines for predicates, validation, calculations, and strategies.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="$(MSBuildProjectDirectory)/../README.md" />
+    <None Update="README.md" Pack="true" PackagePath="/" />
+    <ProjectReference Include="../Auto.Error/Auto.Error.csproj" />
+    <Using Include="AutoClutch.AutoError" />
+  </ItemGroup>
+</Project>

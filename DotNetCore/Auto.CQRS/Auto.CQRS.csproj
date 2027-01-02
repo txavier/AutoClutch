@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>AutoClutch.CQRS</PackageId>
+    <PackageId>AutoClutch.AutoCQRS</PackageId>
     <Description>Transactional PostgreSQL writes, Marten read projections, and SignalR outcomes for ASP.NET Core CQRS applications.</Description>
   </PropertyGroup>
   <ItemGroup>

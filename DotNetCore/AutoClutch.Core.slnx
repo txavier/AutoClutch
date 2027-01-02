@@ -3,13 +3,18 @@
   <Project Path="Auto.Repo.Core/Auto.Repo.Core.csproj" />
   <Project Path="Auto.Repo.Core.EntityFrameworkCore/Auto.Repo.Core.EntityFrameworkCore.csproj" />
   <Project Path="Auto.Repo.Core.PostgreSql/Auto.Repo.Core.PostgreSql.csproj" />
+  <Project Path="Auto.Repo.Core.OData/Auto.Repo.Core.OData.csproj" />
   <Project Path="Auto.Repo.Core.MongoDB/Auto.Repo.Core.MongoDB.csproj" />
   <Project Path="Auto.Repo.Core.CosmosDb/Auto.Repo.Core.CosmosDb.csproj" />
   <Project Path="Auto.Service.Core/Auto.Service.Core.csproj" />
   <Project Path="Auto.Log.Core/Auto.Log.Core.csproj" />
   <Project Path="Auto.Controller.Core/Auto.Controller.Core.csproj" />
   <Project Path="Auto.ODataApiController.Core/Auto.ODataApiController.Core.csproj" />
-  <Project Path="AutoClutch.CQRS/AutoClutch.CQRS.csproj" />
-  <Project Path="AutoClutch.CQRS.Tests/AutoClutch.CQRS.Tests.csproj" />
+  <Project Path="Auto.CQRS/Auto.CQRS.csproj" />
+  <Project Path="Tests/Auto.CQRS.Tests/Auto.CQRS.Tests.csproj" />
+  <Project Path="Auto.Rule/Auto.Rule.csproj" />
+  <Project Path="Tests/Auto.Rule.Tests/Auto.Rule.Tests.csproj" />
+  <Project Path="Auto.Error/Auto.Error.csproj" />
+  <Project Path="Tests/Auto.Error.Tests/Auto.Error.Tests.csproj" />
   <Project Path="Tests/AutoClutch.Core.Tests.csproj" />
 </Solution>
