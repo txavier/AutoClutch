@@ -1,4 +1,5 @@
 using AutoClutch.Core;
+using AutoClutch.Repo.Core;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.OData.Deltas;
@@ -125,13 +126,28 @@ public abstract class ODataWriteController<TEntity, TKey> : ODataApiController<T
             }).ConfigureAwait(false);
     }
 
-    /// <summary>Deletes an entity. Returns 204 on success and 404 when the key does not exist.</summary>
+    /// <summary>
+    /// Deletes an entity, or soft-deletes it when <paramref name="softDelete"/> is true. Returns 204
+    /// on success, 404 when the key does not exist, and 405 when soft delete is unsupported.
+    /// </summary>
     [HttpDelete]
-    public virtual async Task<IActionResult> Delete([FromODataUri] TKey key, CancellationToken cancellationToken)
+    public virtual async Task<IActionResult> Delete([FromODataUri] TKey key, CancellationToken cancellationToken,
+        [FromQuery] bool softDelete = false)
     {
         return await ExecuteWriteAsync(
             async () =>
             {
+                if (softDelete)
+                {
+                    if (_reader is not ISoftDeleteRepository<TEntity, TKey> softDeletable)
+                    {
+                        throw new NotSupportedException("The repository does not support soft deletes.");
+                    }
+                    return await softDeletable.SoftDeleteAsync(key, auditData: null, cancellationToken).ConfigureAwait(false)
+                        ? NoContent()
+                        : NotFound();
+                }
+
                 if (await _reader.DeleteAsync(key, cancellationToken).ConfigureAwait(false))
                 {
                     return NoContent();

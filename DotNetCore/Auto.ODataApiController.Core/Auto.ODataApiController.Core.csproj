@@ -9,6 +9,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.AspNetCore.OData" Version="9.7.1" />
     <ProjectReference Include="../Auto.Core.Core/Auto.Core.Core.csproj" />
+    <ProjectReference Include="../Auto.Repo.Core/Auto.Repo.Core.csproj" />
     <ProjectReference Include="../Auto.Error/Auto.Error.csproj" />
     <Using Include="AutoClutch.AutoError" />
   </ItemGroup>

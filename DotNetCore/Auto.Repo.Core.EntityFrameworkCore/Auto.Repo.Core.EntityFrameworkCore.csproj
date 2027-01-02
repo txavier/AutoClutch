@@ -5,6 +5,7 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../Auto.Repo.Core/Auto.Repo.Core.csproj" />
+    <PackageReference Include="Audit.EntityFramework.Core" Version="33.1.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
   </ItemGroup>
 </Project>

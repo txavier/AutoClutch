@@ -4,6 +4,7 @@ using System.Text.Json;
 using AutoClutch.AutoError;
 using AutoClutch.Core;
 using AutoClutch.ODataApiController.Core;
+using AutoClutch.Repo.Core;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.OData;
@@ -106,6 +107,33 @@ public class ODataWriteTests
 
         Assert.Equal(HttpStatusCode.NoContent, response.StatusCode);
         Assert.DoesNotContain(store.Widgets, widget => widget.Id == 2);
+    }
+
+    [Fact]
+    public async Task DeleteWithSoftDeleteUsesSoftDeleteRepository()
+    {
+        var store = new SoftWidgetStore();
+        await using var app = await StartAsync(store);
+        using var client = app.GetTestClient();
+
+        using var deleted = await client.DeleteAsync("/odata/Widgets(1)?softDelete=true");
+        Assert.Equal(HttpStatusCode.NoContent, deleted.StatusCode);
+        Assert.True(store.IsSoftDeleted(1));
+
+        using var missing = await client.DeleteAsync("/odata/Widgets(1)?softDelete=true");
+        Assert.Equal(HttpStatusCode.NotFound, missing.StatusCode);
+    }
+
+    [Fact]
+    public async Task DeleteWithSoftDeleteReturnsMethodNotAllowedWhenUnsupported()
+    {
+        var store = new WidgetStore();
+        await using var app = await StartAsync(store);
+        using var client = app.GetTestClient();
+
+        using var response = await client.DeleteAsync("/odata/Widgets(1)?softDelete=true");
+
+        Assert.Equal(HttpStatusCode.MethodNotAllowed, response.StatusCode);
     }
 
     [Fact]
@@ -333,6 +361,30 @@ public class WidgetStore : IEntityReader<Widget, int>, IODataQuerySource<Widget>
         var existing = Items.SingleOrDefault(widget => widget.Id == key);
         return Task.FromResult(existing is not null && Items.Remove(existing));
     }
+}
+
+public sealed class SoftWidgetStore : WidgetStore, ISoftDeleteRepository<Widget, int>
+{
+    private readonly HashSet<int> _softDeleted = [];
+
+    public bool IsSoftDeleted(int key) => _softDeleted.Contains(key);
+
+    public Task<bool> SoftDeleteAsync(int key, string? auditData = null, CancellationToken cancellationToken = default)
+    {
+        if (Widgets.All(widget => widget.Id != key) || !_softDeleted.Add(key))
+        {
+            return Task.FromResult(false);
+        }
+        return Task.FromResult(true);
+    }
+
+    public Task<bool> RestoreAsync(int key, string? auditData = null, CancellationToken cancellationToken = default) =>
+        Task.FromResult(_softDeleted.Remove(key));
+
+    public Task<Widget?> FindIncludingDeletedAsync(int key, CancellationToken cancellationToken = default) =>
+        Task.FromResult(Widgets.SingleOrDefault(widget => widget.Id == key));
+
+    public IQueryable<Widget> QueryIncludingDeleted() => Widgets.AsQueryable();
 }
 
 public sealed class FailingWidgetStore : WidgetStore
