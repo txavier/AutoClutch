@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>AutoClutch.AutoRepo.Core.PostgreSql</PackageId>
+    <PackageId>AutoClutch.AutoRepo.PostgreSql</PackageId>
     <Description>Npgsql provider configuration for the AutoClutch Entity Framework Core repository.</Description>
   </PropertyGroup>
   <ItemGroup>

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>AutoClutch.AutoRepo.Core.CosmosDb</PackageId>
+    <PackageId>AutoClutch.AutoRepo.CosmosDb</PackageId>
     <Description>Entity Framework Core provider configuration for Azure Cosmos DB for NoSQL and the AutoClutch EF Core repository.</Description>
   </PropertyGroup>
   <ItemGroup>

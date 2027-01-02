@@ -15,11 +15,11 @@ UNIFIED = {
     "ODataApiController": ("net45", "Auto.ODataBaseController", "Auto.ODataApiController.Core"),
 }
 MODERN_ONLY = {
-    "AutoClutch.AutoRepo.Core.EntityFrameworkCore",
-    "AutoClutch.AutoRepo.Core.PostgreSql",
-    "AutoClutch.AutoRepo.Core.MongoDB",
-    "AutoClutch.AutoRepo.Core.CosmosDb",
-    "AutoClutch.AutoRepo.Core.OData",
+    "AutoClutch.AutoRepo.EntityFrameworkCore",
+    "AutoClutch.AutoRepo.PostgreSql",
+    "AutoClutch.AutoRepo.MongoDB",
+    "AutoClutch.AutoRepo.CosmosDb",
+    "AutoClutch.AutoRepo.OData",
     "AutoClutch.AutoCQRS",
     "AutoClutch.AutoRule",
     "AutoClutch.AutoError",

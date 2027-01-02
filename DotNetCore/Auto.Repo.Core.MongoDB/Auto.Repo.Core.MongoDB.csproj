@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>AutoClutch.AutoRepo.Core.MongoDB</PackageId>
+    <PackageId>AutoClutch.AutoRepo.MongoDB</PackageId>
     <Description>MongoDB EF Core provider configuration for the asynchronous AutoClutch repository.</Description>
   </PropertyGroup>
   <ItemGroup>

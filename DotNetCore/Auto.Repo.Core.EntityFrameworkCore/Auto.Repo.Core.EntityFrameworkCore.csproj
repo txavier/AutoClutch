@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>AutoClutch.AutoRepo.Core.EntityFrameworkCore</PackageId>
+    <PackageId>AutoClutch.AutoRepo.EntityFrameworkCore</PackageId>
     <Description>Asynchronous AutoClutch repository backed by Entity Framework Core.</Description>
   </PropertyGroup>
   <ItemGroup>

@@ -1,4 +1,4 @@
-# AutoClutch.AutoRepo.Core.OData
+# AutoClutch.AutoRepo.OData
 
 OData v4 client repository for consuming remote OData endpoints through the AutoClutch repository
 contract. `ODataRepository<TEntity, TKey>` implements `IRepository<TEntity, TKey>`: CRUD calls the

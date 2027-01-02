@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <PackageId>AutoClutch.AutoRepo.Core.OData</PackageId>
+    <PackageId>AutoClutch.AutoRepo.OData</PackageId>
     <Description>OData v4 client repository: LINQ queries and CRUD against remote OData endpoints through the AutoClutch repository contract.</Description>
   </PropertyGroup>
   <ItemGroup>

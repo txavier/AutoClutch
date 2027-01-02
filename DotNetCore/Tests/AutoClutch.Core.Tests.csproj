@@ -29,10 +29,10 @@
     <PackageReference Include="AutoClutch.AutoLog" Version="[$(UnifiedPackageVersion)]" />
     <PackageReference Include="AutoClutch.AutoService" Version="[$(UnifiedPackageVersion)]" />
     <PackageReference Include="AutoClutch.ODataApiController" Version="[$(UnifiedPackageVersion)]" />
-    <PackageReference Include="AutoClutch.AutoRepo.Core.EntityFrameworkCore" Version="$(Version)" />
-    <PackageReference Include="AutoClutch.AutoRepo.Core.PostgreSql" Version="$(Version)" />
-    <PackageReference Include="AutoClutch.AutoRepo.Core.OData" Version="$(Version)" />
-    <PackageReference Include="AutoClutch.AutoRepo.Core.MongoDB" Version="$(Version)" />
-    <PackageReference Include="AutoClutch.AutoRepo.Core.CosmosDb" Version="$(Version)" />
+    <PackageReference Include="AutoClutch.AutoRepo.EntityFrameworkCore" Version="$(Version)" />
+    <PackageReference Include="AutoClutch.AutoRepo.PostgreSql" Version="$(Version)" />
+    <PackageReference Include="AutoClutch.AutoRepo.OData" Version="$(Version)" />
+    <PackageReference Include="AutoClutch.AutoRepo.MongoDB" Version="$(Version)" />
+    <PackageReference Include="AutoClutch.AutoRepo.CosmosDb" Version="$(Version)" />
   </ItemGroup>
 </Project>

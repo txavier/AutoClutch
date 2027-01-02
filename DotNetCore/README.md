@@ -19,11 +19,11 @@ Install the packages your application needs. Supply an `IRepository<TEntity, TKe
 
 | Package ID | Setup |
 |---|---|
-| `AutoClutch.AutoRepo.Core.EntityFrameworkCore` | Construct `EfCoreRepository<TEntity, TKey>` with a scoped EF Core `DbContext`. For composite keys, provide a delegate that returns key values in the model's `HasKey` order. Supports soft delete (`ISoftDeletable`), audit history (`ModelBuilder.AddAutoClutchAuditLog()`), and bulk operations (`IBulkRepository`). |
-| `AutoClutch.AutoRepo.Core.PostgreSql` | Configure the EF Core context with `UseAutoClutchPostgreSql(connectionString)` and use `EfCoreRepository<TEntity, TKey>`. This package includes the Npgsql EF Core provider. |
-| `AutoClutch.AutoRepo.Core.OData` | OData v4 client repository: construct `ODataRepository<TEntity, TKey>` with the service root, entity set name, and a configured `HttpClient`. `Query()` translates LINQ to OData query options; CRUD calls the remote endpoint. See [its README](Auto.Repo.Core.OData/README.md). |
-| `AutoClutch.AutoRepo.Core.MongoDB` | Configure the EF Core context with `UseAutoClutchMongoDb(connectionString, databaseName)` and use `EfCoreRepository<TEntity, TKey>`. Map entities to collections using MongoDB's EF Core provider. |
-| `AutoClutch.AutoRepo.Core.CosmosDb` | Configure the EF Core context with `UseAutoClutchCosmosDb(connectionString, databaseName)` and use `EfCoreRepository<TEntity, TKey>`. Map the entity's ID and partition key with the Cosmos provider. For hierarchical partition keys, pass the ID and all partition components to the repository in EF primary-key order. |
+| `AutoClutch.AutoRepo.EntityFrameworkCore` | Construct `EfCoreRepository<TEntity, TKey>` with a scoped EF Core `DbContext`. For composite keys, provide a delegate that returns key values in the model's `HasKey` order. Supports soft delete (`ISoftDeletable`), audit history (`ModelBuilder.AddAutoClutchAuditLog()`), and bulk operations (`IBulkRepository`). |
+| `AutoClutch.AutoRepo.PostgreSql` | Configure the EF Core context with `UseAutoClutchPostgreSql(connectionString)` and use `EfCoreRepository<TEntity, TKey>`. This package includes the Npgsql EF Core provider. |
+| `AutoClutch.AutoRepo.OData` | OData v4 client repository: construct `ODataRepository<TEntity, TKey>` with the service root, entity set name, and a configured `HttpClient`. `Query()` translates LINQ to OData query options; CRUD calls the remote endpoint. See [its README](Auto.Repo.Core.OData/README.md). |
+| `AutoClutch.AutoRepo.MongoDB` | Configure the EF Core context with `UseAutoClutchMongoDb(connectionString, databaseName)` and use `EfCoreRepository<TEntity, TKey>`. Map entities to collections using MongoDB's EF Core provider. |
+| `AutoClutch.AutoRepo.CosmosDb` | Configure the EF Core context with `UseAutoClutchCosmosDb(connectionString, databaseName)` and use `EfCoreRepository<TEntity, TKey>`. Map the entity's ID and partition key with the Cosmos provider. For hierarchical partition keys, pass the ID and all partition components to the repository in EF primary-key order. |
 
 All adapters support async add, find, update, and delete through the EF Core repository. Update does not insert a missing row or document. The application owns credentials, database and container provisioning, and any required tenant scoping. The EF Core adapter saves immediately on the supplied context, including any other pending changes on that context. Updates copy writable mapped scalar properties, not keys or navigation graphs. Provider-specific functionality outside EF Core's support is not part of the shared repository contract.
 
@@ -42,7 +42,7 @@ All adapters support async add, find, update, and delete through the EF Core rep
 - Retrying repository transactions require a relational EF provider. Run all reads and writes inside the callback, use a clean context, and avoid non-repeatable side effects because EF can replay it. The update count is EF's saved-entry count, not a database row count for just the requested entity.
 - Use `RepositoryController<TEntity, TService, TKey>` to expose the generic CRUD actions. `RepositoryController<TEntity, TKey>` remains the lookup-only base and does not expose new routes. The host retains authorization, key extraction, audit stamps, DTO mapping, and business-specific overrides. Preserve the application's authorization attributes and exception middleware. Raw provider exceptions and audit payloads are not sent to callers by the base.
 
-`AutoClutch.AutoRepo.Core.EntityFrameworkCore` targets .NET 10 and accepts EF Core 10.0.14 or later compatible patches. Database adapter packages may have a higher minimum; keep a consumer's EF provider and EF dependencies aligned if using those packages.
+`AutoClutch.AutoRepo.EntityFrameworkCore` targets .NET 10 and accepts EF Core 10.0.14 or later compatible patches. Database adapter packages may have a higher minimum; keep a consumer's EF provider and EF dependencies aligned if using those packages.
 
 ## OData
 
@@ -53,7 +53,7 @@ Configure `AddOData` with an EDM entity set and map controllers. Name the concre
 
 Writes use the repository contract directly: a reader that supports only lookups leaves the write defaults at `NotSupportedException`, which the controller answers as 405; other failures are recorded on an `IErrorService` (inject one; the controller exposes `ErrorService`) and returned as OData errors without leaking provider exception text. `DELETE {entitySet}({key})?softDelete=true` calls `ISoftDeleteRepository<TEntity, TKey>.SoftDeleteAsync` and answers 405 when the reader does not implement it. Hosts keep authorization, DTO mapping, and auditing; override `PrepareForCreate`/`PrepareForUpdate` to stamp entities. The repository interface itself does not require `IQueryable`; the collection controller's source does. The host is responsible for authorization and must restrict repository lookups and query sources to data the caller may read.
 
-To consume remote OData v4 endpoints from a modern app, use the OData client repository in `AutoClutch.AutoRepo.Core.OData` ([README](Auto.Repo.Core.OData/README.md)).
+To consume remote OData v4 endpoints from a modern app, use the OData client repository in `AutoClutch.AutoRepo.OData` ([README](Auto.Repo.Core.OData/README.md)).
 
 ## Error collection
 
