@@ -59,8 +59,12 @@ async CRUD methods where async is required. Hosts must allow the query options u
 | `DeleteAsync(key)` | `DELETE {entitySet}({key})`; `false` on 404 |
 
 Keys are formatted per OData v4 (`Products(1)`, `Products('O''Brien')`, GUIDs, dates, numbers).
-Composite keys are not supported. Parent-scoped lookups/queries, audit payloads, and transactions
-are not supported and keep the repository contract's `NotSupportedException` defaults.
+String keys are OData-quoted and percent-encoded (`Products('a%20b%2Fc')`) so key values cannot
+inject path, query, or fragment segments, and escaped `Location` header keys are decoded the same
+way. The service root must be `http` or `https`; the entity set name must be a relative path with
+no query, fragment, escape, traversal, or whitespace characters. Composite keys are not supported.
+Parent-scoped lookups/queries, audit payloads, and transactions are not supported and keep the
+repository contract's `NotSupportedException` defaults.
 
 ## Errors
 

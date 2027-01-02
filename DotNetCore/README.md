@@ -9,11 +9,11 @@ Open `AutoClutch.Core.slnx` in this directory for the .NET 10 builds. The six un
 | `AutoClutch.AutoService` | Service wrapper over the repository contract |
 | `AutoClutch.AutoLog` | Structured audit events using `ILogger`; storage and retention are up to the configured provider |
 | `AutoClutch.AutoController` | ASP.NET Core lookup helper; consumers define routes and authorization |
-| `AutoClutch.ODataApiController` | Read-only ASP.NET Core OData endpoints for keyed lookup and optional collection queries |
+| `AutoClutch.ODataApiController` | ASP.NET Core OData endpoints for keyed reads, collection queries, and repository-backed writes |
 
 If you used the separate local `.Core` packages, replace those six package references with the IDs above; modern namespaces and assembly names have not changed. Provider and CQRS IDs remain unchanged.
 
-Install the packages your application needs. Supply an `IRepository<TEntity, TKey>` adapter to `RepositoryService<TEntity, TKey>`. The common contract does not require an ORM, `IQueryable`, or a transaction API. These packages are not drop-in replacements for the .NET Framework packages; EF6 tracking, OData writes, and persisted audit history have not been ported.
+Install the packages your application needs. Supply an `IRepository<TEntity, TKey>` adapter to `RepositoryService<TEntity, TKey>`. The common contract does not require an ORM, `IQueryable`, or a transaction API. These packages are not drop-in replacements for the .NET Framework packages; EF6 tracking, soft-delete writes, and persisted audit history have not been ported.
 
 ## Database providers
 

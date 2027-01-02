@@ -61,10 +61,15 @@ public sealed class ODataRepository<TEntity, TKey> : IRepository<TEntity, TKey>
         ArgumentException.ThrowIfNullOrWhiteSpace(entitySetName);
         ArgumentNullException.ThrowIfNull(httpClient);
 
+        if (serviceRoot.Scheme != Uri.UriSchemeHttp && serviceRoot.Scheme != Uri.UriSchemeHttps)
+        {
+            throw new ArgumentException("The OData service root must be an http or https URI.", nameof(serviceRoot));
+        }
+
         ServiceRoot = serviceRoot.AbsoluteUri.EndsWith('/')
             ? serviceRoot
             : new Uri(serviceRoot.AbsoluteUri + "/");
-        EntitySetName = entitySetName.Trim('/');
+        EntitySetName = ValidateEntitySetName(entitySetName);
         _httpClient = httpClient;
         _keySelector = keySelector;
         _errorService = errorService ?? new ErrorService();
@@ -267,6 +272,45 @@ public sealed class ODataRepository<TEntity, TKey> : IRepository<TEntity, TKey>
 
     private Uri KeyUri(TKey key) => new(ServiceRoot, $"{EntitySetName}({ODataKeyFormatter.Format(key)})");
 
+    private static string ValidateEntitySetName(string entitySetName)
+    {
+        var trimmed = entitySetName.Trim('/');
+        if (trimmed.Length == 0)
+        {
+            throw new ArgumentException("The OData entity set name must not be empty.", nameof(entitySetName));
+        }
+
+        if (Uri.TryCreate(trimmed, UriKind.Absolute, out _) ||
+            trimmed.IndexOfAny(['?', '#', '\\', ':', '%']) >= 0)
+        {
+            throw new ArgumentException(
+                "The OData entity set name must be a relative path without query, fragment, or escape characters.",
+                nameof(entitySetName));
+        }
+
+        foreach (var character in trimmed)
+        {
+            if (char.IsControl(character) || char.IsWhiteSpace(character))
+            {
+                throw new ArgumentException(
+                    "The OData entity set name must not contain whitespace or control characters.",
+                    nameof(entitySetName));
+            }
+        }
+
+        foreach (var segment in trimmed.Split('/'))
+        {
+            if (segment.Length == 0 || segment is "." or "..")
+            {
+                throw new ArgumentException(
+                    "The OData entity set name must not contain empty or traversal segments.",
+                    nameof(entitySetName));
+            }
+        }
+
+        return trimmed;
+    }
+
     private IReadOnlyList<TEntity> FetchQuery(Uri uri)
     {
         try
@@ -355,8 +399,8 @@ public sealed class ODataRepository<TEntity, TKey> : IRepository<TEntity, TKey>
     private bool TryParseKeyFromLocation(Uri location, out TKey key)
     {
         key = default!;
-        var path = location.IsAbsoluteUri ? location.AbsolutePath : location.OriginalString;
-        var open = path.LastIndexOf('(');
+        var path = Uri.UnescapeDataString(location.IsAbsoluteUri ? location.AbsolutePath : location.OriginalString);
+        var open = path.IndexOf('(');
         var close = path.LastIndexOf(')');
         if (open < 0 || close <= open)
         {
